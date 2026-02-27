@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+.slide-fade-forward {
+  animation: slide-fade-forward 400ms ease-out;
+}
+
+.slide-fade-backward {
+  animation: slide-fade-backward 400ms ease-out;
+}
+
+@keyframes slide-fade-forward {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Print layout for /slides/print */
+.print-layout {
+  min-height: 100vh;
+  background: #ffffff;
+  color: #111827;
+  padding: 2rem 1.5rem;
+}
+
+.print-content {
+  max-width: 64rem;
+  margin: 0 auto;
+}
+
+.print-slides {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.print-slide {
+  page-break-after: always;
+}
+
+.print-slide:last-child {
+  page-break-after: auto;
+}
+
+@media print {
+  body {
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+  }
+
+  .print-layout {
+    padding: 1.5cm;
+  }
+
+  .print-slides {
+    gap: 1.5cm;
+  }
+
+  /* Hide interactive navigation and slide indicator in print view */
+  .print-slide button,
+  .print-slide [role="button"],
+  .print-slide .slide-indicator {
+    display: none !important;
+  }
+
+  /* Remove slide card border, shadow, and green accent bar in PDF */
+  .print-slide [class*="rounded-3xl"] {
+    border: none !important;
+    box-shadow: none !important;
+  }
+  .print-slide [class*="rounded-3xl"] > [class*="bg-emerald-500"] {
+    display: none !important;
+  }
+}
+
+
+@keyframes slide-fade-backward {
+  from {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
